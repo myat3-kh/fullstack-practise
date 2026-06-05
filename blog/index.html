@@ -15,55 +15,82 @@
   <body>
     <header class="main-header">
       <div class="container">
-        <a href="#">TechInsight</a>
-        <nav>
+        <a href="#" class="logo">TechInsight</a>
+        <nav class="main-nav">
           <ul>
             <li><a href="#">Home</a></li>
             <li><a href="#">About</a></li>
-            <li><a href="#">Categories</a></li>
+            <li class="dropdown">
+              <a href="#" id="dropdown-toggle">Categories</a>
+              <div class="dropdown-content" id="dropdown-content">
+                <a href="#">Javascript</a>
+                <a href="#">CSS</a>
+                <a href="#">Web Design</a>
+                <a href="#">Tutorials</a>
+              </div>
+            </li>
             <li><a href="#">Content</a></li>
           </ul>
         </nav>
+        <button class="burger-menu" id="burger-menu">
+          <div class="line"></div>
+          <div class="line"></div>
+          <div class="line"></div>
+        </button>
       </div>
     </header>
     <main>
       <section class="blog-section">
         <div class="container">
-          <h2>Latest Articles</h2>
+          <h2 class="section-title">Latest Articles</h2>
         </div>
-        <div>
-          <article>
+        <div class="blog-grid">
+          <article class="blog-card">
             <img src="images/fury.webp" alt="Blog Images" />
-            <div><h3>Mastering the New Features of HTML5</h3></div>
-            <div>by Jane doe Aug</div>
-            <p>
-              HTML5 introduced powerful new elements like
-              '&lt;articles&gt;'.Let's dive into how to use them to reate more
-              semantics and accessible web padges.
-            </p>
-            <a href="#">Read More</a>
+            <div class="blog-card-content">
+              <h3>Mastering the New Features of HTML5</h3>
+
+              <div class="blog-meta">by Jane doe Aug</div>
+              <p>
+                HTML5 introduced powerful new elements like
+                '&lt;articles&gt;'.Let's dive into how to use them to reate more
+                semantics and accessible web padges. HTML5 introduced powerful
+                new elements like '&lt;articles&gt;'.Let's dive into how to use
+                them to reate more semantics and accessible web padges. HTML5
+                introduced powerful new elements like '&lt;articles&gt;'.Let's
+                dive into how to use them to reate more semantics and accessible
+                web padges.
+              </p>
+              <a href="#" class="read-more-btn">Read More</a>
+            </div>
           </article>
-          <article>
+          <article class="blog-card">
             <img src="images/SPIDER.webp" alt="Blog Images" />
-            <div><h3>Mastering the New Features of HTML5</h3></div>
-            <div>by Jane doe Aug</div>
-            <p>
-              HTML5 introduced powerful new elements like
-              '&lt;articles&gt;'.Let's dive into how to use them to reate more
-              semantics and accessible web padges.
-            </p>
-            <a href="#">Read More</a>
+            <div class="blog-card-content">
+              <h3>Mastering the New Features of HTML5</h3>
+
+              <div class="blog-meta">by Jane doe Aug</div>
+              <p>
+                HTML5 introduced powerful new elements like
+                '&lt;articles&gt;'.Let's dive into how to use them to reate more
+                semantics and accessible web padges.
+              </p>
+              <a href="#" class="read-more-btn">Read More</a>
+            </div>
           </article>
-          <article>
+          <article class="blog-card">
             <img src="images/sss.webp" alt="Blog Images" />
-            <div><h3>Mastering the New Features of HTML5</h3></div>
-            <div>by Jane doe Aug</div>
-            <p>
-              HTML5 introduced powerful new elements like
-              '&lt;articles&gt;'.Let's dive into how to use them to reate more
-              semantics and accessible web padges.
-            </p>
-            <a href="#">Read More</a>
+            <div class="blog-card-content">
+              <h3>Mastering the New Features of HTML5</h3>
+
+              <div class="blog-meta">by Jane doe Aug</div>
+              <p>
+                HTML5 introduced powerful new elements like
+                '&lt;articles&gt;'.Let's dive into how to use them to reate more
+                semantics and accessible web padges.
+              </p>
+              <a href="#" class="read-more-btn">Read More</a>
+            </div>
           </article>
         </div>
       </section>
@@ -72,11 +99,29 @@
       <div class="container">
         <h4>Subscribe to Our Newsletter</h4>
         <p>Get the latest tech tips and tutorials delivered to your inbox.</p>
-        <form>
-          <input type="text" name="email" id="email" />
+        <form class="subscribe-form">
+          <input
+            type="text"
+            name="email"
+            id="email"
+            placeholder="Enter the email"
+          />
           <button type="submit">Submit</button>
         </form>
       </div>
+      <div class="copy-right">@2026 TechInsights.All Rights Reserved.</div>
     </footer>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const dropdownToggle = document.getElementById("dropdown-toggle");
+        const dropdownContent = document.getElementById("dropdown-content");
+
+        dropdownToggle.addEventListener("click", function (event) {
+          event.preventDefault();
+          event.stopPropagation();
+          dropdownContent.classList.toggle("show");
+        });
+      });
+    </script>
   </body>
 </html>
